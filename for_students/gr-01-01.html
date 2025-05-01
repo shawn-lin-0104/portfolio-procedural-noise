@@ -15,13 +15,9 @@
   </script>
     <script src="gr-01-01.js" type="module"></script>
 <!-- The screenshot and record buttons -->
-    <br><button onclick="screenshot('canvas')">Screenshot</button> <button
-        onclick="record('canvas','time')">Record</button> <input id="time" type="text" size="2" value="10"> seconds.
-    <script type="module">
-        import { screenshot, record } from "../libs/CS559/saveCanvas.js";
-        window.screenshot = screenshot;
-        window.record = record;
-    </script>
+    <label for="uniqueValues">Unique Values:</label>
+    <input id="uniqueValues" type="range" min="1" max="20" step="1" value="10" oninput="document.getElementById('valueDisplay').textContent = this.value;">
+    <span id="valueDisplay">10</span>
   </body>
 </html>
 

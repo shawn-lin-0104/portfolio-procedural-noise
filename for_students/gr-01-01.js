@@ -1,80 +1,88 @@
-/*jshint esversion: 6 */
-// @ts-check
+import * as THREE from "../libs/CS559-Three/build/three.module.js";
 
-/**
- * Graphics Town Framework - "Main" File
- *
- * This is the main file - it creates the world, populates it with
- * objects and behaviors, and starts things running
- *
- * The initial distributed version has a pretty empty world.
- * There are a few simple objects thrown in as examples.
- *
- * It is the students job to extend this by defining new object types
- * (in other files), then loading those files as modules, and using this
- * file to instantiate those objects in the world.
- */
+// Scene and camera setup
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-10, 10, 5, -5, 0.1, 100);
+camera.position.z = 10;
 
-import { GrWorld } from "../libs/CS559-Framework/GrWorld.js";
-import { WorldUI } from "../libs/CS559-Framework/WorldUI.js";
+// Renderer with white background
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, 400);
+renderer.setClearColor(0xffffff, 1); // white background
+document.getElementById("div1").appendChild(renderer.domElement);
 
-import {main} from "./main.js";
-//import {main} from "../examples/main.js";
+// Utility functions
+function fade(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+}
+function lerp(a, b, t) {
+    return a + t * (b - a);
+}
 
-/**m
- * The Graphics Town Main -
- * This builds up the world and makes it go...
- */
+// Noise setup
+let nUnique = 50;
+let cells1d = [];
 
-// make the world
-let world = new GrWorld({
-    width: 800,
-    height: 600,
-    groundplanesize: 20, // make the ground plane big enough for a world of stuff
-    renderparams: {shadowMapEnable: true}
-});
-
-
-// put stuff into the world
-// this calls the example code (that puts a lot of objects into the world)
-// you can look at it for reference, but do not use it in your assignment
-main(world);
-
-// while making your objects, be sure to identify some of them as "highlighted"
-
-///////////////////////////////////////////////////////////////
-// because I did not store the objects I want to highlight in variables, I need to look them up by name
-// This code is included since it might be useful if you want to highlight your objects here
-
-function highlight(obName) {
-    const toHighlight = world.objects.find(ob => ob.name === obName);
-    if (toHighlight) {
-        toHighlight.highlighted = true;
-    } else {
-        throw `no object named ${obName} for highlighting!`;
+function updateGradients() {
+    cells1d = [];
+    for (let i = 0; i < nUnique; i++) {
+        cells1d.push(Math.random() * 2 - 1); // random in [-1, 1]
     }
 }
-// of course, the student should highlight their own objects, not these
-/* highlight("SimpleHouse-5");
-highlight("Helicopter-0");
-highlight("Track Car");
-highlight("MorphTest"); */
+
+function noise1d(x) {
+    const _x = Math.floor(x);
+    const localX = x - _x;
+
+    const g1 = cells1d[_x % nUnique];
+    const g2 = cells1d[(_x + 1) % nUnique];
+
+    return lerp(g1, g2, fade(localX));
+}
+
+// Global references
+let line;
+
+// Draw the noise curve and markers
+function drawNoiseCurve() {
+    const samples = 200;
+    const step = 20 / samples;
+    const points = [];
+    const xStart = 0;
+    const xEnd = 20;
+    const noiseScale = 0.5;
+
+    // Clear previous
+    if (line) scene.remove(line);
 
 
-highlight("Lake");
-highlight("volleyball_court");
-highlight("car_1");
-highlight("truck");
-highlight("carousel");
-highlight("Mad_Tea_Party");
-highlight("rectangle_house_0");
-highlight("square_house_0");
+    // Draw noise curve
+    for (let i = 0; i <= samples; i++) {
+        const x = xStart + i * step;
+        const y = noise1d(x * noiseScale);
+        points.push(new THREE.Vector3(x - 10, y * 2, 0));
+    }
 
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({ color: 0x000000 }); // black line
+    line = new THREE.Line(geometry, material);
+    scene.add(line);
+}
 
-///////////////////////////////////////////////////////////////
-// build and run the UI
-// only after all the objects exist can we build the UI
-// @ts-ignore       // we're sticking a new thing into the world
-world.ui = new WorldUI(world);
-// now make it go!
-world.go();
+// Animation
+function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+}
+
+// Slider
+document.getElementById("uniqueValues").addEventListener("input", (e) => {
+    nUnique = parseInt(e.target.value);
+    updateGradients();
+    drawNoiseCurve();
+});
+
+// Init
+updateGradients();
+drawNoiseCurve();
+animate();
