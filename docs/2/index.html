@@ -14,14 +14,139 @@
         <div class="container container--outer"><div class="maincolumn">
 <main class="main" role="main">
 	<article class="post">
-		<header class="post__header"><h1 class="post__title">Page 2: 2D Perlin Noise</h1>
-		</header>
+        <header class="post__header">
+          <h1 class="post__title">Page 2: 2D Perlin Noise</h1>
+        </header>
+      
+        <h3 id="overview">Algorithm Overview</h3>
+        <p>
+          2D Perlin Noise is a method for generating smooth, natural-looking textures by blending random gradients at the corners of a grid. Here's a step-by-step explanation with math to help you understand how it works from both a conceptual and implementation standpoint.
+        </p>
+      
+        <h3>1. Make a Grid</h3>
+        <p>
+          Start with a 2D grid (e.g., 5×5). At each corner of the grid, place a random gradient vector (an arrow pointing in a random direction).
+        </p>
+    <div style="display: flex; justify-content: space-around; align-items: center; margin: 20px 0;">
+        <div>
+            <img src="../../5x5.png" alt="5x5 Grid" style="max-width: 100%; height: auto;">
+            <p style="text-align: center;">Figure 1: 5x5 Grid</p>
+        </div>
+        <div>
+            <img src="../../rand_grad.png" alt="Random Gradients" style="max-width: 100%; height: auto;">
+            <p style="text-align: center;">Figure 2: Random Gradients</p>
+        </div>
+    </div>
+        <h3>2. Pick a Point (x, y)</h3>
+        <p>
+          Suppose you want the noise value at some point (x, y) inside the grid.
+          Determine which grid cell it lies in, and define v as the displacement vector from the corner to the point:
+        </p>
+        <pre>
+      x₀ = floor(x), x₁ = x₀ + 1  
+      y₀ = floor(y), y₁ = y₀ + 1
+      
+      v₀₀ = (x - x₀, y - y₀)  
+      v₁₀ = (x - x₁, y - y₀)  
+      v₀₁ = (x - x₀, y - y₁)  
+      v₁₁ = (x - x₁, y - y₁)
+        </pre>
+        <p> Refer to figure 3</p>
+      
+        <h3>3. Dot Products Give Influence</h3>
+        <p>
+          For each of the four corners, take the dot product between:
+          <ul>
+            <li>The gradient vector at the corner (g)</li>
+            <li>The displacement vector from the corner to the point (v)</li>
+          </ul>
+          <pre>δᵢⱼ = gᵢⱼ · vᵢⱼ</pre>
+          These give you how much each corner contributes to the final noise value.
+        </p>
+
+        <div>
+            <img src="../../interpolate.png" alt="Gradients and displacement vector" style="max-width: 100%; height: auto;">
+            <p style="text-align: center;">Figure 3: Gradients and Displacement Vector</p>
+        </div>
+      
+        <h3>4. Fade and Blend</h3>
+        <p>
+        The problem with these scalar displacement values is that they are affected by all the corners of the square.
+        As we get farther from a corner, its influence should diminish. To achieve this, we use a <strong>fade function</strong> that causes the gradient’s effect to drop off smoothly as we move away from a vertex.
+        </p>
+
+        <p>
+        Perlin originally proposed a cubic function for this:
+        <pre>ϕ(t) = 3t² − 2t³</pre>
+        This function satisfies: ϕ(0) = 0, ϕ(1) = 1, and its derivative is 0 at both ends for smooth transitions. However, its second derivative is not zero at the endpoints.
+        </p>
+
+        <p>
+        He later improved it to:
+        <pre>ψ(t) = 6t⁵ − 15t⁴ + 10t³</pre>
+        This refined version also satisfies ψ(0) = 0, ψ(1) = 1, and importantly, both its first and second derivatives are 0 at the boundaries, giving a very smooth fade.
+        </p>
+
+        <div>
+            <img src="../../fade_function.png" alt="Fade function" style="max-width: 100%; height: auto;">
+            <p style="text-align: center;">Figure 4: The fade function ψ(t)</p>
+        </div>
+
+        <p>
+        To fade across both axes, we define a joint fade function:
+        <pre>Ψ(x, y) = ψ(x) · ψ(y)</pre>
+        </p>
+
+        <p>
+        Each corner contributes to the final noise based on its gradient dot product, weighted by a variation of the joint fade function depending on the corner:
+        </p>
+
+        <pre>
+        noise(x, y) = Ψ(1 − x, 1 − y) · δ[0,0] +
+                    Ψ(x, 1 − y) · δ[1,0] +
+                    Ψ(1 − x, y) · δ[0,1] +
+                    Ψ(x, y) · δ[1,1]
+        </pre>
+
+
+      
+        <h3>5. Add Layers (Octaves)</h3>
+        <p>
+            After all of that work, we still have only a single smooth noise function, but not one that demonstrates the sort of fractal-like properties we desire. To create rich, detailed textures, combine multiple layers (called octaves):
+        </p>
+        <img src="../../perlin.png" alt="perlin" style="max-width: 100%; height: auto;">
+        <p>
+            <strong>noise(2ⁱ · x, 2ⁱ · y):</strong> This is Perlin noise at a higher frequency. As <code>i</code> increases, the input is scaled by <code>2ⁱ</code>, zooming into finer details of the noise pattern.<br>
+            <strong>2ⁱ:</strong> Increases frequency by doubling the scale of input, creating more frequent changes in noise.<br>
+            <strong>pⁱ:</strong> Decreases the amplitude, controlling how much influence the higher-frequency noise has. Here, <code>p</code> (0 &lt; p &lt; 1) is called the <em>persistence</em>.<br>
+            <strong>Σ (Sigma):</strong> The summation combines noise layers (called <em>octaves</em>) from <code>i = 0</code> to <code>k</code>. Each octave adds finer detail with diminishing strength.
+        </p>
         
-        
-        
-		<h3 id="overview">Overview</h3>
-        <a href="../../docs/3/" class="Next__Page">Page 3: 3D Perlin Noise </a>
-	</article>
+        <h3>6. Demonstration</h3>
+        <h5>Random Noise</h5>
+        <iframe
+            title="gr-02-01"
+            src="../../for_students/gr-02-01.html"
+            class="includebox includebox-standard"
+            width="100%"
+            height="100%"
+            scrolling="no"
+            frameborder="0"
+        ></iframe>
+
+        <h5>Perlin Noise</h5>
+        <iframe
+            title="gr-02-02"
+            src="../../for_students/gr-02-02.html"
+            class="includebox includebox-standard"
+            width="100%"
+            height="100%"
+            scrolling="no"
+            frameborder="0"
+        ></iframe>
+      
+        <a href="../../docs/3/" class="Next__Page">Page 3: 3D Perlin Noise</a>
+      </article>
 </main>
 
                 </div>
@@ -34,7 +159,7 @@
         <li class="Side__Item Side__Selected">Page 2: 2D Perlin Noise</li>
         <li class="Side__Item Side__Unselected"> <a href="../../docs/3/">Page 3: 3D Perlin Noise </a></li>
         <li class="Side__Item Side__Unselected"> <a href="../../docs/4/">Page 4: Interactive Tool </a></li>
-        <li class="Side__Item Side__Unselected"> <a href="../../docs/5/">Page 5: Reference </a></li>
+        <li class="Side__Item Side__Unselected"> <a href="../../docs/5/">Page 5: References </a></li>
 </ul>
 </div>
 </div>

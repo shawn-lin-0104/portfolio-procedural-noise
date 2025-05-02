@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="../libs/CS559/style559.css" />
+  </head>
+
+  <body>
+    <div id="div1"></div>
+<script type="importmap">
+      {
+          "imports": {
+              "three": "../libs/CS559-Three/build/three.module.js"
+          }
+      }
+  </script>
+    <script src="gr-02-01.js" type="module"></script>
+<!-- The screenshot and record buttons -->
+    <label for="uniqueValues">Scale:</label>
+    <input id="uniqueValues" type="range" min="1" max="20" step="1" value="5" oninput="document.getElementById('valueDisplay').textContent = this.value;">
+    <span id="valueDisplay">5</span>
+  </body>
+</html>
+
