@@ -1,8 +1,6 @@
 import * as THREE from "../libs/CS559-Three/build/three.module.js";
 
 const canvasSize = 256;
-const gridSize = 8;
-const octaves = 1;
 
 // UI elements
 const scaleSlider = document.getElementById("Scale");
@@ -63,7 +61,7 @@ function fractalPerlin(x, y, k = Number(octavesSlider.value), persistence = Numb
 }
 
 // Draw the texture
-function drawNoise(scale = 10) {
+function drawNoise(scale) {
     const canvas = document.createElement('canvas');
     canvas.width = canvasSize;
     canvas.height = canvasSize;

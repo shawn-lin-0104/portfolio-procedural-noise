@@ -44,9 +44,10 @@
     scrolling="no"
     frameborder="0"
 ></iframe>
+        <p> Explanation: Based on the number of unique gradient values (nUnique), the code generates a set of random y-direction gradients. As the noise function samples across a range of x-values, it selects two gradients (at neighboring integer positions) and interpolates between them. Since these gradients repeat in a modular pattern, the same segments appear periodically. Without smoothing (like the fade function), the interpolation produces sharp, piecewise-linear transitions, which results in pseudorandom noise that looks jagged rather than smooth.
 <h2>Noise in 1D</h2>
 <p>
-    Our 1D Perlin noise function takes an input x and returns a continuous noise field. It divides the input space, generates gradients, computes dot products, and interpolates. We basically assign each integer value a random value, and just interpolate smoothly between them.
+    Our 1D Perlin noise function takes an input x and returns a continuous noise field. It divides the input space, generates gradients, computes dot products, and interpolates. We basically assign each integer value a random value, and just interpolate smoothly between them. 
 </p>
 <iframe
 title="gr-01-01"
@@ -57,7 +58,7 @@ height="100%"
 scrolling="no"
 frameborder="0"
 ></iframe>
-
+        <p> Explanation: This version is similar to the previous example but with one important enhancement: we added the PerlinNoise function to smooth the interpolation between gradient values. Instead of directly interpolating linearly between the gradients, the PerlinNoise function reshapes the interpolation curve to ease in and out, resulting in smoother transitions between segments.
         <p>
             Visuals on how Perlin noise obtains its smoothness will be shown in the next page.
         </p>

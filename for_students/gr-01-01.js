@@ -12,8 +12,8 @@ renderer.setClearColor(0xffffff, 1); // white background
 document.getElementById("div1").appendChild(renderer.domElement);
 
 // Utility functions
-function fade(t) {
-    return t * t * t * (t * (t * 6 - 15) + 10);
+function PerlinNoise(t) {
+    return 6 * t ** 5 - 15 * t ** 4 + 10 * t ** 3;
 }
 function lerp(a, b, t) {
     return a + t * (b - a);
@@ -37,7 +37,7 @@ function noise1d(x) {
     const g1 = cells1d[_x % nUnique];
     const g2 = cells1d[(_x + 1) % nUnique];
 
-    return lerp(g1, g2, fade(localX));
+    return lerp(g1, g2, PerlinNoise(localX));
 }
 
 // Global references

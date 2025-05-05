@@ -36,7 +36,11 @@
             scrolling="no"
             frameborder="0"
         ></iframe>
-        
+        <p> Explanation: The code imports ImprovedNoise.js that is copied from the third reference in works cited page. This .js file contains a detailed implementation of Improved Perlin Noise, which is a smoother version of random noise.</p>
+        <p> The terrain is built using a PlaneGeometry mesh. At each point on the plane, the Y value (height) is adjusted based on Perlin noise evaluated at that point’s position and the current time. This results in smooth height variation across the surface, creating natural-looking features such as hills and valleys. </p>  
+        <p> The ImprovedNoise.noise(x, z, t) function is 3D Perlin noise, but it's being used to drive vertical height changes on a 2D surface (x, z), with t controlling animation.</p>
+        <img src="../../3d_perlin.png" alt="3D Terrain" style="max-width: 100%; height: auto;">
+
         
 
 <a href="../../docs/4/" class="Next__Page">Page 4: Interactive Tool </a>

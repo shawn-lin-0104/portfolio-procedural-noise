@@ -21,7 +21,7 @@ export class ImprovedNoise {
     return p;
   })();
 
-  static fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  static fade(t) { return 6 * t ** 5 - 15 * t ** 4 + 10 * t ** 3; }
 
   static lerp( t,  a,  b) { return a + t * (b - a); }
 

@@ -38,33 +38,26 @@ function init() {
 }
 
 function buildTerrain() {
+
     const geom = new THREE.PlaneGeometry(200, 200, 200, 200);
     geom.rotateX(-Math.PI / 2);
-
     displaceVertices(geom, 0);
+    const material = new THREE.MeshStandardMaterial({ color: 0x558b2f });
 
-    const mat = new THREE.MeshStandardMaterial({
-        color: 0x558b2f
-    });
-
-    return new THREE.Mesh(geom, mat);
+    return new THREE.Mesh(geom, material);
 }
 
 function displaceVertices(geom, t) {
-    const pos = geom.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const z = pos.getZ(i);
+    const position = geom.attributes.position;
 
-        const n = ImprovedNoise.noise(
-            x * 0.08,
-            z * 0.08,
-            t
-        );
-
-        pos.setY(i, n * 20);
+    for (let i = 0; i < position.count; i++) {
+        const x = position.getX(i);
+        const z = position.getZ(i);
+        const n = ImprovedNoise.noise(x * 0.08, z * 0.08, t);
+        position.setY(i, n * 20);
     }
-    pos.needsUpdate = true;
+
+    position.needsUpdate = true;
     geom.computeVertexNormals();
 }
 
