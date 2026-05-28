@@ -1,6 +1,42 @@
+# Portfolio 4: Procedural Noise
+
+An interactive exploration of procedural noise techniques built for CS559 (Computer Graphics) at the University of Wisconsin–Madison, Spring 2025. Implements and visualizes multiple noise functions using **Three.js** and vanilla JavaScript.
+
+## Project Overview
+
+This portfolio covers the theory and implementation of procedural noise — from basic random noise to smooth Perlin noise — and applies it to real-time 3D terrain generation and texture synthesis rendered in the browser.
+
+## Topics Covered
+
+- **Random noise** — 2D and 3D random gradient noise generation
+- **Perlin noise** — Smooth, coherent noise using Ken Perlin's Improved Noise algorithm
+- **Fade functions & interpolation** — Smoothstep interpolation for artifact-free transitions
+- **2D noise textures** — Visualized as grayscale images in the browser
+- **3D animated terrain** — A `PlaneGeometry` mesh whose vertex heights are driven by Perlin noise, creating live rippling hills and valleys
+- **Noise applications** — Applying noise to control material properties, color, and displacement
+
+## Reference Images
+
+The repo includes sample output images (`2d_perlin.png`, `3d_perlin.png`, `perlin.png`, etc.) showing expected results for each noise type.
+
+## Tech Stack
+
+- Three.js
+- JavaScript (ES6 modules)
+- HTML5 Canvas / WebGL
+
+## Running Locally
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+---
+
 # CS559 Workbook, Spring 2025
 
-This set of web pages forms a "workbook" assignment for 
+This set of web pages forms a "workbook" assignment for
 CS559, Computer Graphics at the University of Wisconsin for Spring 2025.
 
 Students should run a local web server and start with the `index.html` page.
